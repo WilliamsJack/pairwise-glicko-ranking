@@ -117,7 +117,7 @@ function createHiddenBaseEmbed(
     throw new Error('[Glicko][Bases] Bases embed registry is unavailable');
   }
 
-  const embed = embedFactory({ app, containerEl }, baseFile, viewName);
+  const embed = embedFactory({ app, containerEl }, baseFile, `#${viewName}`);
 
   embed.containingFile = baseFile;
   if (embed.controller) embed.controller.currentFile = baseFile;
