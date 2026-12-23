@@ -45,6 +45,7 @@ export default class GlickoPlugin extends Plugin {
     this.addCommand({
       id: 'glicko-start-session',
       name: 'Start rating session',
+      icon: 'trophy',
       callback: async () => {
         await this.selectCohortAndStart();
       },
@@ -53,6 +54,7 @@ export default class GlickoPlugin extends Plugin {
     this.addCommand({
       id: 'glicko-end-session',
       name: 'End current session',
+      icon: 'flag',
       checkCallback: (checking) => {
         const has = !!this.currentSession;
         if (!checking && has) void this.endSession();
@@ -63,6 +65,7 @@ export default class GlickoPlugin extends Plugin {
     this.addCommand({
       id: 'glicko-reset-note-rating',
       name: 'Reset rating for active note',
+      icon: 'rotate-ccw',
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || file.extension !== 'md') return false;
@@ -74,6 +77,7 @@ export default class GlickoPlugin extends Plugin {
     this.addCommand({
       id: 'glicko-generate-report-template',
       name: 'Generate example report template',
+      icon: 'file-plus',
       callback: async () => {
         try {
           const file = await generateOrOverwriteExampleTemplate(this.app, {
