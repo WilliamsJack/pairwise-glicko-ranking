@@ -708,7 +708,8 @@ export default class ArenaSession {
     const surprise = this.computeSurpriseForFrame(undo);
     this.updateStabilityBar(surprise);
 
-    if (this.plugin.settings.showToasts) {
+    // Obsidian's toasts cover UI on mobile, so only show them on desktop if enabled.
+    if (this.plugin.settings.showToasts && !Platform.isPhone) {
       if (result === 'A') this.showToast(`Winner: ${this.leftFile.basename}`);
       else if (result === 'B') this.showToast(`Winner: ${this.rightFile.basename}`);
       else this.showToast('Draw');

@@ -85,7 +85,7 @@ export default class GlickoSettingsTab extends PluginSettingTab {
     return [
       {
         name: 'Show win/draw notices',
-        desc: `Show a toast with the winner after each comparison. Default: ${
+        desc: `Show a toast with the winner after each comparison. Not shown on phones. Default: ${
           DEFAULT_SETTINGS.showToasts ? 'On' : 'Off'
         }.`,
         control: { type: 'toggle', key: 'showToasts' },
