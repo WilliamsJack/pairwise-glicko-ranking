@@ -10,6 +10,7 @@ import type { MatchResult, ScrollStartMode, SessionMatchData, UndoFrame } from '
 import { writeFrontmatterStatsForPair } from '../utils/FrontmatterStats';
 import { applyInitialScroll, getPreviewEl } from '../utils/InitialScroll';
 import { debugWarn } from '../utils/logger';
+import { hideMobileNav, restoreMobileNav } from '../utils/MobileNav';
 import { ensureNoteId, getNoteId } from '../utils/NoteIds';
 import { attempt, attemptAsync } from '../utils/safe';
 import { installScrollSync } from '../utils/ScrollSync';
@@ -117,7 +118,11 @@ export default class ArenaSession {
     if (Platform.isPhone) {
       this.activeLeafChangeRef = this.app.workspace.on('active-leaf-change', () => {
         const active = this.activeSide();
-        if (active) this.lastVisibleSide = active;
+        if (active) {
+          this.lastVisibleSide = active;
+          // Obsidian reveals its navigation on every leaf change
+          hideMobileNav(this.app);
+        }
 
         this.updateOverlay();
         void this.applyPendingScrolls();
@@ -181,6 +186,7 @@ export default class ArenaSession {
     this.popoutUnloadHandler = undefined;
 
     this.unmountOverlay();
+    restoreMobileNav(this.app);
 
     // Unpin leaves
     attempt(() => this.leftLeaf.setPinned(false), 'Unpin left leaf');
@@ -299,6 +305,8 @@ export default class ArenaSession {
     if (Platform.isPhone) {
       this.app.workspace.setActiveLeaf(this.leftLeaf, { focus: true });
       this.lastVisibleSide = 'left';
+      // The left note may already have been active, so don't rely on a leaf change
+      hideMobileNav(this.app);
     }
 
     this.pendingScrollSides = new Set(['left', 'right']);
@@ -524,6 +532,8 @@ export default class ArenaSession {
 
     if (Platform.isPhone) {
       this.mobileTitleEl = el.createDiv({ cls: 'glicko-mobile-title' });
+      // Obsidian reveals its navigation on any mousedown that reaches the window
+      el.addEventListener('mousedown', (e) => e.stopPropagation());
     }
 
     const controls = el.createDiv({ cls: 'glicko-controls' });
